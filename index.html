@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="인천시 전 지역 하수구막힘, 싱크대막힘, 변기막힘, 배관고압세척 24시 긴급출동 전문업체. 최신 내시경 장비 완비, 뚫지 못하면 0원. 즉시 상담 010-7714-3650">
+    <meta name="keywords" content="인천하수구막힘, 인천싱크대막힘, 인천변기막힘, 인천고압세척, 부평구하수구, 남동구하수구, 서구하수구, 연수구하수구, 미추홀구하수구, 계양구하수구, 중구하수구, 동구하수구, 010-7714-3650">
+    <title>인천시 하수구막힘 24시 긴급출동 해결센터 | 010-7714-3650</title>
+    
+    <!-- Leaflet 지도 라이브러리 (API 키 없이 무료 작동, 무결점 보장) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    
+    <!-- Google Fonts Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #0052cc;
+            --primary-dark: #003d99;
+            --accent-color: #ff5722;
+            --accent-hover: #e64a19;
+            --bg-light: #f4f7fb;
+            --text-dark: #1e293b;
+            --text-gray: #475569;
+            --white: #ffffff;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text-dark);
+            line-height: 1.75;
+            background-color: var(--white);
+            padding-bottom: 75px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* 상단 네비게이션 */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+
+        .nav-container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span {
+            background: var(--primary-color);
+            color: var(--white);
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+        }
+
+        .header-call-btn {
+            background: var(--accent-color);
+            color: var(--white);
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: 0 4px 12px rgba(255, 87, 34, 0.3);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .header-call-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        /* 히어로 배너 섹션 */
+        .hero {
+            background: linear-gradient(135deg, #0a2540 0%, #0052cc 100%);
+            color: var(--white);
+            padding: 70px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            line-height: 1.3;
+            margin-bottom: 18px;
+            word-break: keep-all;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: #ffd54f;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: #e2e8f0;
+            margin-bottom: 32px;
+            word-break: keep-all;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn-main-call {
+            background: var(--accent-color);
+            color: var(--white);
+            font-size: 1.35rem;
+            font-weight: 900;
+            padding: 18px 36px;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(255, 87, 34, 0.45);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-main-call:hover {
+            background: var(--accent-hover);
+            transform: scale(1.03);
+        }
+
+        .btn-sms {
+            background: var(--white);
+            color: var(--primary-dark);
+            font-size: 1.15rem;
+            font-weight: 700;
+            padding: 18px 28px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-sms:hover {
+            background: #f1f5f9;
+        }
+
+        /* 공통 컨테이너 */
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title span {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 0.95rem;
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            word-break: keep-all;
+        }
+
+        /* 4장 무결점 그래픽 갤러리 섹션 (클릭 시 전화 직접 연결) */
+        .gallery-section {
+            background: var(--bg-light);
+        }
+
+        .gallery-notice {
+            text-align: center;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .photo-card {
+            background: var(--white);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-color);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            display: block;
+            position: relative;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 14px 28px rgba(0, 82, 204, 0.16);
+            border-color: var(--primary-color);
+        }
+
+        .photo-thumb {
+            width: 100%;
+            height: 210px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .photo-thumb svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover .photo-thumb svg {
+            transform: scale(1.04);
+        }
+
+        .call-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.85);
+            color: var(--white);
+            padding: 10px 14px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .call-badge-mini {
+            background: var(--accent-color);
+            padding: 3px 9px;
+            border-radius: 4px;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .photo-caption {
+            padding: 18px 16px;
+        }
+
+        .photo-caption h3 {
+            font-size: 1.08rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+            color: var(--text-dark);
+        }
+
+        .photo-caption p {
+            font-size: 0.88rem;
+            color: var(--text-gray);
+            line-height: 1.5;
+        }
+
+        /* 본문 5000자 전문 아티클 스타일 */
+        .article-wrapper {
+            max-width: 920px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 45px;
+            border-radius: 16px;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-color);
+        }
+
+        .article-wrapper h2 {
+            font-size: 1.65rem;
+            color: var(--primary-dark);
+            margin: 40px 0 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            word-break: keep-all;
+        }
+
+        .article-wrapper h2:first-child {
+            margin-top: 0;
+        }
+
+        .article-wrapper h3 {
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin: 26px 0 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .article-wrapper h3::before {
+            content: "✔";
+            color: var(--primary-color);
+            font-weight: 900;
+        }
+
+        .article-wrapper p {
+            font-size: 1.05rem;
+            color: #334155;
+            margin-bottom: 18px;
+            text-align: justify;
+            word-break: keep-all;
+        }
+
+        .highlight-box {
+            background: #f8fafc;
+            border-left: 5px solid var(--primary-color);
+            padding: 22px 25px;
+            margin: 28px 0;
+            border-radius: 0 10px 10px 0;
+        }
+
+        .highlight-box strong {
+            display: block;
+            font-size: 1.15rem;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+        }
+
+        .inline-call-banner {
+            display: block;
+            background: linear-gradient(90deg, #0052cc, #0077ff);
+            color: var(--white);
+            text-align: center;
+            padding: 22px;
+            border-radius: 12px;
+            margin: 35px 0;
+            font-weight: 700;
+            font-size: 1.2rem;
+            box-shadow: 0 6px 18px rgba(0, 82, 204, 0.25);
+            transition: transform 0.2s;
+        }
+
+        .inline-call-banner:hover {
+            transform: scale(1.01);
+        }
+
+        /* 인천시 지도 섹션 */
+        .map-section {
+            background: var(--bg-light);
+        }
+
+        .map-box {
+            background: var(--white);
+            padding: 20px;
+            border-radius: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            border: 1px solid var(--border-color);
+        }
+
+        #incheon-map {
+            width: 100%;
+            height: 440px;
+            border-radius: 12px;
+            z-index: 1;
+        }
+
+        .map-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+            justify-content: center;
+        }
+
+        .gu-btn {
+            background: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            padding: 8px 14px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            color: var(--text-dark);
+        }
+
+        .gu-btn:hover, .gu-btn.active {
+            background: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+
+        /* 인천시 동 이름 전체 태그 클라우드 */
+        .tags-container {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 35px;
+        }
+
+        .gu-tag-group {
+            margin-bottom: 22px;
+            padding-bottom: 18px;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+
+        .gu-tag-group:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .gu-tag-title {
+            font-weight: 800;
+            color: var(--primary-color);
+            font-size: 1.05rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .dong-tag {
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 0.85rem;
+            padding: 5px 11px;
+            border-radius: 6px;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .dong-tag:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* 푸터 */
+        footer {
+            background: #0f172a;
+            color: #94a3b8;
+            padding: 45px 20px;
+            text-align: center;
+            font-size: 0.92rem;
+        }
+
+        footer strong {
+            color: var(--white);
+            font-size: 1.1rem;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* 하단 고정 플로팅 전화 바 */
+        .floating-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border-top: 2px solid var(--primary-color);
+            display: flex;
+            z-index: 9999;
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.1);
+        }
+
+        .floating-bar a {
+            flex: 1;
+            text-align: center;
+            padding: 16px 10px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .float-call {
+            background: var(--accent-color);
+            color: var(--white);
+        }
+
+        .float-sms {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        @media (max-width: 992px) {
+            .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 15px; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.85rem; }
+            .article-wrapper { padding: 25px 20px; }
+            .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+            .photo-thumb { height: 175px; }
+            #incheon-map { height: 320px; }
+        }
+
+        @media (max-width: 480px) {
+            .photo-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 상단 헤더 -->
+    <header>
+        <div class="nav-container">
+            <a href="tel:010-7714-3650" class="logo">
+                인천하수구119 <span>24시 긴급출동</span>
+            </a>
+            <a href="tel:010-7714-3650" class="header-call-btn">
+                📞 010-7714-3650
+            </a>
+        </div>
+    </header>
+
+    <!-- 메인 히어로 섹션 -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-badge">인천시 전 지역 30분 내 신속 방문 · 최신 내시경·고압세척 완비</div>
+            <h1>인천시 하수구막힘, 싱크대·변기 역류<br><em>원인부터 끝까지 완벽 해결!</em></h1>
+            <p>단순 뚫음이 아닌 최첨단 배관 내시경 정밀 진단과 스케일링·고압세척 시공.<br>뚫지 못하면 비용 0원! 지금 바로 친절한 전문 엔지니어와 연결하세요.</p>
+            <div class="hero-cta-group">
+                <a href="tel:010-7714-3650" class="btn-main-call">
+                    📞 전화 직통 연결: 010-7714-3650
+                </a>
+                <a href="sms:010-7714-3650?body=인천시 하수구막힘 문의드립니다." class="btn-sms">
+                    💬 문자 빠른 접수
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4장 무결점 내장 그래픽 카드 (외부 서버 의존 ZERO, 사람 없음, 클릭 시 즉시 전화 연결) -->
+    <section class="gallery-section">
+        <div class="container">
+            <div class="section-title">
+                <span>CORE SERVICES & DIRECT CALL</span>
+                <h2>인천시 하수구 핵심 시공 4대 분야 (사진 클릭 시 즉시 전화 연결)</h2>
+            </div>
+            <div class="gallery-notice">
+                💡 아래 4장의 핵심 시공 안내 이미지를 터치(클릭)하시면 <strong>010-7714-3650</strong> 담당팀에 바로 전화가 연결됩니다.
+            </div>
+
+            <div class="photo-grid">
+                <!-- 카드 1: 싱크대·주방 하수구 기름슬러지 제거 -->
+                <a href="tel:010-7714-3650" class="photo-card" title="클릭 시 010-7714-3650 전화 연결">
+                    <div class="photo-thumb">
+                        <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="bg1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#0f294a"/>
+                                    <stop offset="100%" stop-color="#1d5bbf"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="260" fill="url(#bg1)"/>
+                            <circle cx="340" cy="40" r="80" fill="rgba(255,255,255,0.06)"/>
+                            <!-- 배관 그래픽 -->
+                            <path d="M60 110 H210 Q240 110 240 140 V190" stroke="#94a3b8" stroke-width="34" fill="none" stroke-linecap="round"/>
+                            <path d="M60 110 H210 Q240 110 240 140 V190" stroke="#38bdf8" stroke-width="18" fill="none" stroke-linecap="round" stroke-dasharray="18 12"/>
+                            <!-- 회전 스케일링 헤드 -->
+                            <circle cx="175" cy="110" r="16" fill="#ffd54f"/>
+                            <path d="M163 98 L187 122 M187 98 L163 122" stroke="#0f294a" stroke-width="4" stroke-linecap="round"/>
+                            <text x="200" y="46" fill="#ffd54f" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">KITCHEN DRAIN CLEANING</text>
+                            <text x="200" y="72" fill="#ffffff" font-size="22" font-weight="900" text-anchor="middle" font-family="sans-serif">싱크대 기름슬러지 분쇄</text>
+                        </svg>
+                        <div class="call-overlay">
+                            <span>010-7714-3650</span>
+                            <span class="call-badge-mini">전화연결</span>
+                        </div>
+                    </div>
+                    <div class="photo-caption">
+                        <h3>01. 싱크대·주방 하수구 막힘</h3>
+                        <p>딱딱하게 굳은 유지방 슬러지 완벽 분쇄 및 플렉스 샤프트 스케일링</p>
+                    </div>
+                </a>
+
+                <!-- 카드 2: 배관 내시경 정밀 진단 -->
+                <a href="tel:010-7714-3650" class="photo-card" title="클릭 시 010-7714-3650 전화 연결">
+                    <div class="photo-thumb">
+                        <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="bg2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#064e3b"/>
+                                    <stop offset="100%" stop-color="#059669"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="260" fill="url(#bg2)"/>
+                            <circle cx="60" cy="210" r="90" fill="rgba(255,255,255,0.06)"/>
+                            <!-- 내시경 모니터 & 카메라 렌즈 아이콘 -->
+                            <rect x="130" y="92" width="140" height="90" rx="12" fill="#0f172a" stroke="#6ee7b7" stroke-width="4"/>
+                            <circle cx="200" cy="137" r="26" fill="none" stroke="#34d399" stroke-width="4"/>
+                            <circle cx="200" cy="137" r="10" fill="#ffd54f"/>
+                            <path d="M180 120 L220 154" stroke="rgba(255,255,255,0.3)" stroke-width="2"/>
+                            <text x="200" y="46" fill="#a7f3d0" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">HD PIPE ENDOSCOPE</text>
+                            <text x="200" y="72" fill="#ffffff" font-size="22" font-weight="900" text-anchor="middle" font-family="sans-serif">고화질 배관 내시경 진단</text>
+                        </svg>
+                        <div class="call-overlay">
+                            <span>010-7714-3650</span>
+                            <span class="call-badge-mini">전화연결</span>
+                        </div>
+                    </div>
+                    <div class="photo-caption">
+                        <h3>02. 배관 내시경 정밀 탐지</h3>
+                        <p>시공 전·후 배관 내부 상태를 고객님 눈으로 직접 투명하게 확인</p>
+                    </div>
+                </a>
+
+                <!-- 카드 3: 상가·식당·횡주관 초고압 세척 -->
+                <a href="tel:010-7714-3650" class="photo-card" title="클릭 시 010-7714-3650 전화 연결">
+                    <div class="photo-thumb">
+                        <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="bg3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#1e1b4b"/>
+                                    <stop offset="100%" stop-color="#4338ca"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="260" fill="url(#bg3)"/>
+                            <!-- 고압 세척 노즐 & 수압 분사 그래픽 -->
+                            <rect x="65" y="122" width="110" height="26" rx="6" fill="#cbd5e1"/>
+                            <polygon points="175,117 205,127 205,143 175,153" fill="#ffd54f"/>
+                            <path d="M210 135 L335 95 M210 135 L345 135 M210 135 L335 175" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 10"/>
+                            <text x="200" y="46" fill="#c7d2fe" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">HIGH PRESSURE JETTING</text>
+                            <text x="200" y="72" fill="#ffffff" font-size="22" font-weight="900" text-anchor="middle" font-family="sans-serif">대형 배관 초고압 세척</text>
+                        </svg>
+                        <div class="call-overlay">
+                            <span>010-7714-3650</span>
+                            <span class="call-badge-mini">전화연결</span>
+                        </div>
+                    </div>
+                    <div class="photo-caption">
+                        <h3>03. 상가·메인 횡주관 고압세척</h3>
+                        <p>250bar 초강력 수압으로 대형 배관 묵은 슬러지·석회질 일괄 배출</p>
+                    </div>
+                </a>
+
+                <!-- 카드 4: 변기·욕실·베란다 배수구 긴급 해결 -->
+                <a href="tel:010-7714-3650" class="photo-card" title="클릭 시 010-7714-3650 전화 연결">
+                    <div class="photo-thumb">
+                        <svg viewBox="0 0 400 260" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="bg4" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#7c2d12"/>
+                                    <stop offset="100%" stop-color="#ea580c"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="400" height="260" fill="url(#bg4)"/>
+                            <!-- 24시 긴급 출동 엠블럼 그래픽 -->
+                            <circle cx="200" cy="136" r="46" fill="#ffffff"/>
+                            <circle cx="200" cy="136" r="38" fill="none" stroke="#ea580c" stroke-width="4"/>
+                            <text x="200" y="133" fill="#7c2d12" font-size="20" font-weight="900" text-anchor="middle" font-family="sans-serif">30분</text>
+                            <text x="200" y="153" fill="#ea580c" font-size="13" font-weight="800" text-anchor="middle" font-family="sans-serif">긴급출동</text>
+                            <text x="200" y="46" fill="#fed7aa" font-size="16" font-weight="800" text-anchor="middle" font-family="sans-serif">24/7 EMERGENCY SERVICE</text>
+                            <text x="200" y="72" fill="#ffffff" font-size="22" font-weight="900" text-anchor="middle" font-family="sans-serif">변기·욕실·우수관 즉시해결</text>
+                        </svg>
+                        <div class="call-overlay">
+                            <span>010-7714-3650</span>
+                            <span class="call-badge-mini">전화연결</span>
+                        </div>
+                    </div>
+                    <div class="photo-caption">
+                        <h3>04. 변기·욕실·베란다 긴급출동</h3>
+                        <p>인천 전 지역 365일 24시간 야간·공휴일 즉시 출동 및 책임 A/S</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 본문 5,000자 전문 가이드 섹션 -->
+    <section class="container">
+        <div class="section-title">
+            <span>INCHEON DRAINAGE SOLUTION GUIDE</span>
+            <h2>인천시 하수구막힘 원인 진단부터 완벽 해결까지 총정리</h2>
+        </div>
+
+        <article class="article-wrapper">
+            <h2>1. 인천시 주거 및 상업 환경의 특성과 하수구막힘 발생 원인</h2>
+            <p>
+                대한민국의 관문이자 서해안 시대의 중심 도시인 인천광역시는 구도심의 다세대·연립주택 밀집 지역부터 송도국제도시, 청라국제도시, 영종하늘도시, 검단신도시, 루원시티 등 대규모 신도시 아파트 단지와 대형 상업지구까지 매우 복합적인 건축 환경을 갖추고 있습니다. 이처럼 건물 연식과 배관 구조가 다양하다 보니, 인천시 각 지역에서 발생하는 하수구막힘의 양상 역시 매우 다채롭게 나타납니다.
+            </p>
+            <p>
+                예를 들어, 중구 신포동, 동구 송림동, 미추홀구 주안동과 숭의동, 부평구 부평동과 십정동, 남동구 간석동과 구월동 일대의 구축 빌라 및 단독주택의 경우 배관이 노후화되어 내부에 녹과 스케일이 두껍게 쌓여 있는 사례가 많습니다. 배관 내경이 좁아진 상태에서 머리카락, 비누 찌꺼기, 음식물 슬러지가 유입되면 단기간에 물이 빠지지 않고 바닥 배수구로 역류하는 현상이 발생합니다. 반대로 연수구 송도동이나 서구 청라동, 당하동, 원당동 같은 신도시 아파트 및 상가 건물은 배관 자체는 최신 자재로 시공되었으나, 횡주관(공용 수평 배관)의 길이가 길고 굴곡(엘보) 구간이 많아 기름 슬러지가 특정 지점에 집중적으로 퇴적되면서 대형 막힘으로 이어지는 경우가 빈번합니다.
+            </p>
+            <p>
+                하수구막힘은 단순히 물이 천천히 내려가는 불편함에 그치지 않습니다. 방치할 경우 아랫집 천장 누수 피해로 번져 막대한 배상 책임을 지게 되거나, 상가 및 음식점의 경우 영업 중단이라는 치명적인 손실을 입을 수 있습니다. 따라서 초기 전조 증상인 배수구 물 빠짐 지연, 배관 내부에서 올라오는 '꾸르륵' 소음, 심한 하수구 악취가 느껴질 때 즉시 전문 장비와 노하우를 보유한 <strong>인천시 하수구막힘 전문 해결센터(010-7714-3650)</strong>의 정밀 진단을 받아보시는 것이 가장 안전하고 경제적인 선택입니다.
+            </p>
+
+            <a href="tel:010-7714-3650" class="inline-call-banner">
+                🚨 지금 하수구가 막혀 물이 역류하고 있나요? 즉시 출동 상담 010-7714-3650
+            </a>
+
+            <h2>2. 주요 공간별 하수구막힘 유형과 전문 해결 공법</h2>
+            
+            <h3>싱크대 하수구막힘 (유지방·기름 슬러지 경화 현상)</h3>
+            <p>
+                가정집과 식당에서 가장 흔하게 의뢰가 들어오는 분야가 바로 싱크대 하수구막힘입니다. 설거지 과정에서 흘러들어간 식용유, 육류 기름, 국물류는 배수구 트랩을 통과할 때는 따뜻한 액체 상태이지만, 차가운 바닥 하수 배관 속으로 들어가면서 온도가 급격히 낮아져 하얗고 딱딱한 돌덩어리 형태의 유지방 슬러지로 굳어지게 됩니다. 시중에서 판매하는 액체형 배수구 세정제나 뜨거운 물을 붓는 민간요법은 표면의 얇은 기름막만 일시적으로 녹일 뿐, 배관 깊숙이 1~5미터 이상 쌓인 기름 덩어리를 제거하지 못합니다. 오히려 뜨거운 물이 기름을 더 깊은 곳으로 밀어 넣어 완전히 배관을 폐쇄시키는 역효과를 낳기도 합니다. 저희는 최신 배관 내시경 카메라로 기름 슬러지의 위치와 두께를 정확히 파악한 뒤, 초고속 회전 체인 노커가 장착된 플렉스 샤프트 장비로 배관 벽면의 기름때를 100% 분쇄하고 석션기로 잔여물을 흡입하여 새 배관과 동일한 통수 능력을 복원합니다.
+            </p>
+
+            <h3>욕실·화장실 바닥 배수구 및 세면대 막힘</h3>
+            <p>
+                욕실 바닥 배수구와 세면대는 매일 사용하는 공간인 만큼 머리카락, 린스·트리트먼트의 유분, 치약 찌꺼기, 샴푸 뚜껑이나 면도기 캡 같은 작은 생활용품 유입으로 인해 막힘이 자주 발생합니다. 특히 머리카락은 배관 내부의 거친 이음새나 트랩에 걸리면 그물망처럼 얽히면서 미세한 찌꺼기까지 모두 잡아두는 역할을 합니다. 무리하게 철사나 옷걸이를 집어넣어 쑤실 경우 주름관이나 PVC 배관에 구멍이 뚫려 누수가 발생할 수 있으므로 절대 금물입니다. 전문 엔지니어는 배관 전용 리트리버(집게)와 내시경 장비를 활용하여 배관 손상 없이 이물질의 뿌리까지 깔끔하게 인출해 드립니다.
+            </p>
+
+            <h3>변기 막힘 및 오수관 역류 문제</h3>
+            <p>
+                변기 막힘은 물티슈, 생리대, 음식물 찌꺼기, 플라스틱 용기, 어린이 장난감 등이 빠지면서 발생합니다. 일반적인 압축기(뚫어뻥)로 해결되지 않는 깊은 S트랩 구간이나 오수 배관 메인 라인의 막힘은 관통기 작업이 필수적입니다. 만약 단단한 이물질이 변기 내부 굴곡에 꽉 끼어 관통기로도 밀리지 않을 경우에는, 변기를 깨뜨리지 않고 안전하게 탈거한 뒤 이물질을 꺼내고 백시멘트 마감까지 완벽하게 재설치하는 전문 시공을 진행합니다.
+            </p>
+
+            <h3>베란다·우수관·다용도실 배수구 막힘</h3>
+            <p>
+                세탁기 배수 호스가 연결된 다용도실이나 베란다 배수구는 세탁 과정에서 나오는 미세 섬유 먼지, 세제 찌꺼기, 흙먼지, 낙엽 등이 뭉쳐 진흙처럼 단단하게 굳으면서 막히는 경우가 많습니다. 특히 장마철이나 집중호우 시 우수관이 막혀 있으면 베란다 전체가 침수되어 거실 마루까지 물이 넘칠 수 있습니다. 정기적인 배관 스케일링과 고압세척을 통해 우기 전 미리 배수 라인을 확보하는 것이 중요합니다.
+            </p>
+
+            <div class="highlight-box">
+                <strong>✅ 인천하수구119만의 4단계 무결점 정밀 시공 프로세스</strong>
+                1단계 [배관 내시경 정밀 진단] : 작업 전 고화질 내시경 카메라를 투입하여 막힘의 정확한 원인과 깊이를 고객님 눈으로 직접 확인시켜 드립니다.<br>
+                2단계 [투명한 정찰제 견적 안내] : 현장 상황에 가장 적합한 장비(석션, 플렉스 샤프트, 고압세척 등)를 선정하고 합리적인 비용을 사전 안내합니다.<br>
+                3단계 [맞춤형 최신 장비 시공] : 배관 재질(PVC, 주철, 동관 등)에 손상을 주지 않는 정밀 타격 스케일링 및 초고압 세척으로 이물질을 완벽 제거합니다.<br>
+                4단계 [작업 후 내시경 검증 및 통수 테스트] : 깨끗해진 배관 내부를 다시 한번 내시경으로 촬영하여 보여드리고, 대량의 물을 흘려보내 시원하게 배수되는지 최종 검증합니다.
+            </div>
+
+            <h2>3. 상가·음식점·빌딩 메인 배관(횡주관) 초고압세척의 중요성</h2>
+            <p>
+                인천시 구월동 로데오거리, 부평 문화의거리, 송도 커낼워크 및 트리플스트리트, 청라 수변커넬웨이, 주안역 상권, 계양구 계산택지, 서구 검단 및 가정동 상권 등 식당과 카페가 밀집한 상업 시설에서는 일반 가정집보다 훨씬 많은 양의 기름과 음식물 슬러지가 배출됩니다. 상가 건물은 여러 점포의 배수관이 지하 천장이나 바닥의 하나의 큰 메인 배관(횡주관)으로 합류하는 구조이기 때문에, 한 곳에서 시작된 슬러지 퇴적이 건물 전체의 역류 사고로 이어지기 쉽습니다.
+            </p>
+            <p>
+                이러한 대형 횡주관 막힘은 일반 전동 스프링기나 소형 장비로는 절대 해결할 수 없습니다. 200~250bar 이상의 강력한 수압을 분사하는 차량 탑재형 <strong>배관 고압세척기</strong>가 투입되어야만 배관 둘레 360도 전체에 달라붙은 묵은 기름 덩어리와 석회질, 토사를 한 번에 깎아내어 맨홀 외부로 배출할 수 있습니다. 저희는 상가 영업에 지장이 없도록 새벽 시간대 및 심야 긴급 출동 시스템을 상시 운영하고 있으며, 세금계산서 발행 및 정기 관리 계약까지 체계적으로 지원합니다.
+            </p>
+
+            <h2>4. 악덕 업체 피해를 피하고 믿을 수 있는 하수구 업체를 선택하는 기준</h2>
+            <p>
+                최근 일부 비양심적인 업체들이 전화 상담 시에는 터무니없이 저렴한 출장비나 기본 요금만 안내한 뒤, 현장에 도착해서는 무리하게 고가의 추가 작업을 강요하거나 제대로 뚫지도 못한 채 비용을 청구하는 사례가 발생하고 있습니다. 하수구막힘 업체를 선택할 때는 반드시 다음 세 가지를 확인하셔야 합니다.
+            </p>
+            <p>
+                첫째, <strong>배관 내시경 장비를 기본으로 보유하고 작업 전후를 투명하게 공개하는지</strong> 확인해야 합니다. 눈으로 보지 않고 감으로만 작업하면 막힌 원인의 일부만 구멍을 뚫어 당장 물만 내려가게 할 뿐, 며칠 지나지 않아 100% 재발하게 됩니다. 둘째, <strong>플렉스 샤프트, 대형 석션기, 고압세척기 등 다양한 현장 변수에 대응할 수 있는 전문 장비를 모두 갖추고 있는지</strong> 살펴보아야 합니다. 장비가 부족한 업체는 난이도가 높은 현장에서 해결을 포기하거나 배관을 파손시킬 위험이 큽니다. 셋째, <strong>인천시 현지 직영 출동 시스템</strong>을 갖추어 문제가 발생했을 때 신속한 방문과 철저한 A/S 사후 보증이 가능한지 확인해야 합니다.
+            </p>
+            <p>
+                저희 <strong>인천시 하수구막힘 해결센터(010-7714-3650)</strong>는 다년간 인천 전역 수만 건 이상의 현장을 해결해 온 베테랑 엔지니어들이 직접 출동합니다. 단순한 일회성 시공이 아니라, 고객님의 소중한 주거 공간과 사업장이 앞으로 오랫동안 막힘 걱정 없이 쾌적하게 유지될 수 있도록 배관 관리 요령까지 세심하게 안내해 드립니다. 하수구, 싱크대, 변기, 우수관, 횡주관 고압세척 등 배관에 관한 모든 고민은 망설이지 마시고 지금 바로 전화 주시기 바랍니다.
+            </p>
+
+            <a href="tel:010-7714-3650" class="inline-call-banner">
+                📞 365일 24시간 연중무휴 긴급 상담 · 010-7714-3650 (터치 시 바로 연결)
+            </a>
+        </article>
+    </section>
+
+    <!-- 인천시 출동 가능 지역 인터랙티브 지도 섹션 -->
+    <section class="map-section">
+        <div class="container">
+            <div class="section-title">
+                <span>SERVICE COVERAGE MAP</span>
+                <h2>인천광역시 전 지역 30분 내 신속 출동 지도</h2>
+            </div>
+
+            <div class="map-box">
+                <div id="incheon-map"></div>
+                <div class="map-controls">
+                    <button class="gu-btn active" onclick="focusLocation(37.4563, 126.7052, '인천광역시 전체 출동권역', this)">인천 전체</button>
+                    <button class="gu-btn" onclick="focusLocation(37.5070, 126.7218, '부평구 전 지역 20분 내 출동', this)">부평구</button>
+                    <button class="gu-btn" onclick="focusLocation(37.4480, 126.7315, '남동구 전 지역 20분 내 출동', this)">남동구</button>
+                    <button class="gu-btn" onclick="focusLocation(37.5455, 126.6760, '서구·청라·검단 전 지역 신속 출동', this)">서구</button>
+                    <button class="gu-btn" onclick="focusLocation(37.4102, 126.6783, '연수구·송도국제도시 신속 출동', this)">연수구</button>
+                    <button class="gu-btn" onclick="focusLocation(37.4636, 126.6503, '미추홀구 전 지역 신속 출동', this)">미추홀구</button>
+                    <button class="gu-btn" onclick="focusLocation(37.5374, 126.7377, '계양구 전 지역 신속 출동', this)">계양구</button>
+                    <button class="gu-btn" onclick="focusLocation(37.4738, 126.6216, '중구·영종도 전 지역 신속 출동', this)">중구</button>
+                    <button class="gu-btn" onclick="focusLocation(37.4739, 126.6432, '동구 전 지역 신속 출동', this)">동구</button>
+                    <button class="gu-btn" onclick="focusLocation(37.7465, 126.4881, '강화군·옹진군 출장 상담 가능', this)">강화군</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 인천시 전체 동 이름 키워드 태그 섹션 -->
+    <section class="container">
+        <div class="section-title">
+            <span>INCHEON ALL DONG TAGS</span>
+            <h2>인천시 전 지역 구·동별 하수구막힘 출동 가능 태그</h2>
+        </div>
+
+        <div class="tags-container">
+            <div class="gu-tag-group">
+                <span class="gu-tag-title">📍 인천시 부평구 하수구막힘 출동 지역</span>
+                <div class="tag-list">
+                    <a href="tel:010-7714-3650" class="dong-tag">#부평동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#십정동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#산곡동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#청천동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#갈산동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#삼산동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#부개동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#일신동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#구산동하수구막힘</a>
+                </div>
+            </div>
+
+            <div class="gu-tag-group">
+                <span class="gu-tag-title">📍 인천시 남동구 하수구막힘 출동 지역</span>
+                <div class="tag-list">
+                    <a href="tel:010-7714-3650" class="dong-tag">#구월동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#간석동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#만수동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#장수동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#서창동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#운연동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#남촌동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#수산동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#도림동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#논현동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#고잔동하수구막힘</a>
+                </div>
+            </div>
+
+            <div class="gu-tag-group">
+                <span class="gu-tag-title">📍 인천시 서구 (청라·검단·루원) 하수구막힘 출동 지역</span>
+                <div class="tag-list">
+                    <a href="tel:010-7714-3650" class="dong-tag">#청라동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#가정동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#석남동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#가좌동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#신현동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#원창동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#연희동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#심곡동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#공촌동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#시천동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#백석동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#검암동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#경서동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#당하동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#원당동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#마전동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#불로동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#대곡동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#금곡동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#오류동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#왕길동하수구막힘</a>
+                </div>
+            </div>
+
+            <div class="gu-tag-group">
+                <span class="gu-tag-title">📍 인천시 연수구 (송도국제도시) 하수구막힘 출동 지역</span>
+                <div class="tag-list">
+                    <a href="tel:010-7714-3650" class="dong-tag">#송도동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#옥련동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#선학동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#연수동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#청학동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#동춘동하수구막힘</a>
+                </div>
+            </div>
+
+            <div class="gu-tag-group">
+                <span class="gu-tag-title">📍 인천시 미추홀구 하수구막힘 출동 지역</span>
+                <div class="tag-list">
+                    <a href="tel:010-7714-3650" class="dong-tag">#주안동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#숭의동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#용현동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#학익동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#도화동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#문학동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#관교동하수구막힘</a>
+                </div>
+            </div>
+
+            <div class="gu-tag-group">
+                <span class="gu-tag-title">📍 인천시 계양구 하수구막힘 출동 지역</span>
+                <div class="tag-list">
+                    <a href="tel:010-7714-3650" class="dong-tag">#효성동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#계산동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#작전동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#서운동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#임학동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#용종동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#병방동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#박촌동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#동양동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#귤현동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#장기동하수구막힘</a>
+                </div>
+            </div>
+
+            <div class="gu-tag-group">
+                <span class="gu-tag-title">📍 인천시 중구·동구·강화군 하수구막힘 출동 지역</span>
+                <div class="tag-list">
+                    <a href="tel:010-7714-3650" class="dong-tag">#신포동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#연안동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#신흥동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#도원동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#율목동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#동인천동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#북성동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#송월동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#중산동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#운서동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#운남동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#운북동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#만석동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#화수동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#송현동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#송림동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#금창동하수구막힘</a>
+                    <a href="tel:010-7714-3650" class="dong-tag">#강화읍하수구막힘</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 푸터 -->
+    <footer>
+        <strong>인천시 하수구막힘 24시 긴급출동 해결센터</strong>
+        <p>대표 직통 상담번호 : <a href="tel:010-7714-3650" style="color:#ffd54f; font-weight:700;">010-7714-3650</a> (365일 24시간 연중무휴)</p>
+        <p>서비스 영역 : 인천광역시 전 지역 (부평구, 남동구, 서구, 연수구, 미추홀구, 계양구, 중구, 동구, 강화군)</p>
+        <p style="margin-top:15px; font-size:0.8rem; color:#64748b;">Copyright © 2026 인천하수구119 해결센터. All rights reserved.</p>
+    </footer>
+
+    <!-- 모바일 & PC 하단 고정 원클릭 연결 바 -->
+    <div class="floating-bar">
+        <a href="tel:010-7714-3650" class="float-call">
+            📞 전화 바로연결 (010-7714-3650)
+        </a>
+        <a href="sms:010-7714-3650?body=인천시 하수구막힘 방문 견적 요청합니다." class="float-sms">
+            💬 문자 상담하기
+        </a>
+    </div>
+
+    <!-- Leaflet 인터랙티브 지도 초기화 스크립트 -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var map = L.map('incheon-map', {
+                scrollWheelZoom: false
+            }).setView([37.4563, 126.7052], 11);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+            }).addTo(map);
+
+            var locations = [
+                { name: "인천광역시청 (남동구 중심)", lat: 37.4563, lng: 126.7052 },
+                { name: "부평구 출동 거점", lat: 37.5070, lng: 126.7218 },
+                { name: "서구·청라·검단 출동 거점", lat: 37.5455, lng: 126.6760 },
+                { name: "연수구·송도 출동 거점", lat: 37.4102, lng: 126.6783 },
+                { name: "미추홀구 출동 거점", lat: 37.4636, lng: 126.6503 },
+                { name: "계양구 출동 거점", lat: 37.5374, lng: 126.7377 },
+                { name: "중구·동구 출동 거점", lat: 37.4738, lng: 126.6216 }
+            ];
+
+            locations.forEach(function(loc) {
+                var marker = L.marker([loc.lat, loc.lng]).addTo(map);
+                marker.bindPopup(
+                    '<div style="text-align:center; padding:4px;">' +
+                    '<strong>' + loc.name + '</strong><br>' +
+                    '<a href="tel:010-7714-3650" style="display:inline-block; margin-top:6px; background:#ff5722; color:#fff; padding:4px 10px; border-radius:4px; font-weight:bold; text-decoration:none;">📞 010-7714-3650 연결</a>' +
+                    '</div>'
+                );
+            });
+
+            window.focusLocation = function(lat, lng, title, btnElement) {
+                map.flyTo([lat, lng], 13, { duration: 1.0 });
+                L.popup()
+                    .setLatLng([lat, lng])
+                    .setContent(
+                        '<div style="text-align:center; padding:4px;">' +
+                        '<strong>' + title + '</strong><br>' +
+                        '<a href="tel:010-7714-3650" style="display:inline-block; margin-top:6px; background:#ff5722; color:#fff; padding:4px 10px; border-radius:4px; font-weight:bold; text-decoration:none;">📞 010-7714-3650 즉시연결</a>' +
+                        '</div>'
+                    )
+                    .openOn(map);
+
+                var buttons = document.querySelectorAll('.gu-btn');
+                buttons.forEach(function(btn) { btn.classList.remove('active'); });
+                if (btnElement) btnElement.classList.add('active');
+            };
+        });
+    </script>
+</body>
+</html>
